@@ -45,7 +45,7 @@ jobs:
             - name: Login to AWS Container Registry
               uses: docker/login-action@f4ef78c080cd8ba55a85445d5b36e214a81df20a # v2.1.0
               with:
-                  registry: ${{ secrets.AWS_ACCOUNT }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com
+                  registry: 011833101604.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com
 
             - name: Build and Push Docker
               uses: docker/build-push-action@c56af957549030174b10d6867f20e78cfd7debc5 # v3.2.0
@@ -58,7 +58,7 @@ jobs:
                   cache-from: type=gha,scope=${{ github.repository }}
                   cache-to: type=gha,scope=${{ github.repository }},mode=max
                   tags: |
-                      ${{ secrets.AWS_ACCOUNT }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.REPO }}:${{ env.VERSION }}
+                      011833101604.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.REPO }}:${{ env.VERSION }}
               env:
                   VERSION: ${{ steps.git.outputs.short }}
                   REPO: ${{ env.INTEGRATION }}
