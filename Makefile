@@ -14,11 +14,6 @@ GIT_COMMIT := $(shell git rev-parse --short HEAD)
 help:            ## Show this help.
 	@fgrep -h "##" $(MAKEFILE_LIST) | fgrep -v fgrep | sed -e 's/\\$$//' | sed -e 's/##//'
 
-repository:      ## Create container repository
-	aws cloudformation deploy --region $(REGION) \
-		--stack-name $(NAME)-$(ENV)-repository \
-		--template-file aws/repository.yml
-
 build:           ## Build a new container image localy
 	docker build -t $(NAME):$(GIT_COMMIT) . \
 		-f server.Dockerfile \
