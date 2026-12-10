@@ -80,20 +80,10 @@ jobs:
                   role-to-assume: ${{ env.AWS_ROLE }}
                   aws-region: ${{ env.AWS_REGION }}
             - name: Deploy CloudFormation Stack
-              uses: aws-actions/aws-cloudformation-github-deploy@6901756eb70595fa9c1169141934562aa4e86f2a # v1.1.0
+              uses: todoist/update-cloudformation-stack@main
               with:
-                  name: ${{ env.INTEGRATION }}-${{ env.ENV }}
-                  template: aws/cloudformation.yml
-                  capabilities: CAPABILITY_NAMED_IAM
-                  no-fail-on-empty-changeset: 1
-                  timeout-in-minutes: 10
-                  parameter-overrides: >-
-                      Environment=${{ env.ENV }},
+                  stack: ${{ env.INTEGRATION }}-${{ env.ENV }}
+                  parameters: |
                       ContainerTag=${{ env.IMAGE_TAG_GIT }}
-                  tags: |
-                      [
-                        { "Key": "Project", "Value": "integrations" },
-                        { "Key": "Environment", "Value": "${{ env.ENV }}" }
-                      ]
               env:
                   IMAGE_TAG_GIT: ${{ steps.git.outputs.short }}
