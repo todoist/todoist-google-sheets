@@ -19,18 +19,6 @@ repository:      ## Create container repository
 		--stack-name $(NAME)-$(ENV)-repository \
 		--template-file aws/repository.yml
 
-deploy:         ##  Deploy the cloudformation stack
-	aws cloudformation deploy --region $(REGION) \
-		--stack-name $(NAME)-$(ENV) \
-		--template-file aws/cloudformation.yml \
-		--tags \
-			Environment=$(ENV) \
-			Project=integrations \
-		--capabilities CAPABILITY_NAMED_IAM \
-		--parameter-overrides \
-			Environment=$(ENV) \
-			ContainerTag=$(GIT_COMMIT)
-
 build:           ## Build a new container image localy
 	docker build -t $(NAME):$(GIT_COMMIT) . \
 		-f server.Dockerfile \
