@@ -231,7 +231,7 @@
     },
     "1243074": {
         "active": true,
-        "notes": "body-parser DoS via trailing bytes after a compressed body - via @nestjs/platform-express; fixed by the NestJS 11 upgrade",
+        "notes": "body-parser DoS via trailing bytes after a compressed body - via @doist/ui-extensions-server 3.5.7, which pins body-parser 2.2.0 (Express 5 has its own fixed 2.4.0); fixed when the library bumps body-parser",
         "expiry": "2027/02/28"
     },
     "1244623": {
