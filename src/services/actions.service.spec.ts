@@ -6,7 +6,7 @@ import { getRepositoryToken } from '@nestjs/typeorm'
 import { Section, Task, TodoistApi } from '@todoist/sdk'
 import MockDate from 'mockdate'
 
-import { buildTask, buildUser } from '../../test/fixtures'
+import { buildSection, buildTask, buildUser } from '../../test/fixtures'
 import {
     setupGetAppToken,
     setupGetGoogleToken,
@@ -401,21 +401,15 @@ describe('ActionsService', () => {
             })
 
             const sections: Section[] = [
-                {
-                    id: 'section1',
-                    projectId: '1234',
-                    name: 'Section 1',
-                    userId: 'user1',
-                    isDeleted: false,
-                    isCollapsed: false,
-                    isArchived: false,
-                    archivedAt: null,
-                    addedAt: new Date('2024-01-01T00:00:00Z'),
-                    updatedAt: new Date('2024-01-01T00:00:00Z'),
-                    sectionOrder: 1,
-                    description: null,
-                    url: 'https://todoist.com/showSection?id=section1',
-                },
+                buildSection({
+                    overrides: {
+                        id: 'section1',
+                        projectId: '1234',
+                        name: 'Section 1',
+                        userId: 'user1',
+                        sectionOrder: 1,
+                    },
+                }),
             ]
             jest.spyOn(TodoistApi.prototype, 'getSections').mockImplementation(() =>
                 Promise.resolve({ results: sections, nextCursor: null }),
