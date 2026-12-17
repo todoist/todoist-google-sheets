@@ -1,4 +1,4 @@
-import type { Task as RestTask } from '@doist/todoist-api-typescript'
+import type { Task as RestTask } from '@todoist/sdk'
 
 /**
  * Custom delimiter rather than using a comma as task content/descriptions
@@ -32,6 +32,22 @@ export type ExportOptionsToUse = Record<ExportOptions, boolean> & {
     includeCompleted: boolean
 }
 
-export type Task = Omit<RestTask, 'url'> & {
-    completedAt?: string
-}
+/**
+ * The task fields the export reads. Both the SDK's tasks and the completed tasks mapped from the
+ * Sync API response satisfy it.
+ */
+export type Task = Pick<
+    RestTask,
+    | 'id'
+    | 'content'
+    | 'description'
+    | 'sectionId'
+    | 'parentId'
+    | 'checked'
+    | 'priority'
+    | 'labels'
+    | 'due'
+    | 'responsibleUid'
+    | 'addedAt'
+    | 'completedAt'
+>

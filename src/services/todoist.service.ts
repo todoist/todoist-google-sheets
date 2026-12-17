@@ -1,7 +1,6 @@
-import { Section, TodoistApi, User } from '@doist/todoist-api-typescript'
-
 import { HttpService } from '@nestjs/axios'
 import { Injectable, Logger } from '@nestjs/common'
+import { Section, TodoistApi, User } from '@todoist/sdk'
 import { lastValueFrom } from 'rxjs'
 
 import type { Task } from '../types'
@@ -420,23 +419,17 @@ export class TodoistService {
 
         return {
             id: responseData.id,
-            order: responseData.child_order,
             content: responseData.content,
             description: responseData.description,
-            projectId: responseData.project_id,
             sectionId: responseData.section_id,
-            isCompleted: responseData.checked,
-            labels: responseData.labels,
-            priority: responseData.priority,
-            createdAt: responseData.added_at,
-            creatorId: responseData.added_by_uid,
             parentId: responseData.parent_id ?? null,
-            assigneeId: responseData.responsible_uid ?? null,
-            assignerId: responseData.assigned_by_uid ?? null,
-            completedAt: responseData.completed_at,
+            checked: responseData.checked,
+            priority: responseData.priority,
+            labels: responseData.labels,
             due,
-            deadline: responseData.deadline,
-            duration: responseData.duration,
+            responsibleUid: responseData.responsible_uid ?? null,
+            addedAt: new Date(responseData.added_at),
+            completedAt: responseData.completed_at ? new Date(responseData.completed_at) : null,
         }
     }
 }

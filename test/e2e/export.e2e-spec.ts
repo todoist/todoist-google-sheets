@@ -1,6 +1,6 @@
-import { TodoistApi } from '@doist/todoist-api-typescript'
 import { TODOIST_APP_TOKEN_HEADER } from '@doist/ui-extensions-server'
 
+import { TodoistApi } from '@todoist/sdk'
 import request from 'supertest'
 
 import { CardActions as SheetCardActions } from '../../src/constants/card-actions'
