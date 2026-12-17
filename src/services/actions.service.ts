@@ -31,12 +31,12 @@ import { GoogleSheetsService } from './google-sheets.service'
 import { TodoistService } from './todoist.service'
 import { UserDatabaseService } from './user-database.service'
 
-import type { Section } from '@doist/todoist-sdk'
 import type {
     DoistCardRequest,
     DoistCardResponse,
     TodoistContextMenuData,
 } from '@doist/ui-extensions-core'
+import type { Section } from '@todoist/sdk'
 import type { ExportOptionsToUse, Task } from '../types'
 
 @Injectable()

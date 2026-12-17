@@ -1,9 +1,9 @@
-import { Section, Task, TodoistApi } from '@doist/todoist-sdk'
 import { CoreModule, StateService } from '@doist/ui-extensions-server'
 
 import { HttpModule } from '@nestjs/axios'
 import { Test } from '@nestjs/testing'
 import { getRepositoryToken } from '@nestjs/typeorm'
+import { Section, Task, TodoistApi } from '@todoist/sdk'
 import MockDate from 'mockdate'
 
 import { buildTask, buildUser } from '../../test/fixtures'

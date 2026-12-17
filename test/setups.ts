@@ -1,5 +1,6 @@
-import { TodoistApi } from '@doist/todoist-sdk'
 import { AppTokenService } from '@doist/ui-extensions-server'
+
+import { TodoistApi } from '@todoist/sdk'
 
 import { GoogleSheetsService } from '../src/services/google-sheets.service'
 import { UserDatabaseService } from '../src/services/user-database.service'

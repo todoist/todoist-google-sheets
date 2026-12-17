@@ -90,7 +90,6 @@
     "prettier": "@doist/prettier-config",
     "dependencies": {
         "@doist/integrations-common": "2.0.0",
-        "@doist/todoist-sdk": "17.0.1",
         "@doist/ui-extensions-core": "4.1.1",
         "@doist/ui-extensions-server": "3.5.7",
         "@nestjs/axios": "4.0.1",
@@ -99,6 +98,7 @@
         "@nestjs/core": "11.2.12",
         "@nestjs/platform-express": "11.2.12",
         "@nestjs/typeorm": "11.0.3",
+        "@todoist/sdk": "25.1.0",
         "axios": "1.21.1",
         "dayjs": "1.11.23",
         "env-cmd": "10.1.0",

@@ -1,7 +1,6 @@
-import { Section, TodoistApi, User } from '@doist/todoist-sdk'
-
 import { HttpService } from '@nestjs/axios'
 import { Injectable, Logger } from '@nestjs/common'
+import { Section, TodoistApi, User } from '@todoist/sdk'
 import { lastValueFrom } from 'rxjs'
 
 import type { Task } from '../types'

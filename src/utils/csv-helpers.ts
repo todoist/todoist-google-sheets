@@ -6,7 +6,7 @@ import {
     Task,
 } from '../types'
 
-import type { Section, User as Collaborator } from '@doist/todoist-sdk'
+import type { Section, User as Collaborator } from '@todoist/sdk'
 
 type Props = {
     tasks: Task[]
