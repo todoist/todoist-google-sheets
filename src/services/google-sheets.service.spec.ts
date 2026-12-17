@@ -3,6 +3,7 @@ import { StateService } from '@doist/ui-extensions-server'
 import { HttpModule } from '@nestjs/axios'
 import { Test } from '@nestjs/testing'
 import { getRepositoryToken } from '@nestjs/typeorm'
+import { Auth } from 'googleapis'
 import { of } from 'rxjs'
 
 import { User } from '../entities/user.entity'
@@ -78,6 +79,38 @@ describe('GoogleSheetsService', () => {
             )
 
             expect(await target.hasValidToken('token')).toBe(false)
+        })
+    })
+
+    describe('refreshToken', () => {
+        function mockRequestHeaders(headers: Record<string, string>) {
+            jest.spyOn(Auth.OAuth2Client.prototype, 'getRequestHeaders').mockResolvedValue(headers)
+        }
+
+        afterEach(() => {
+            jest.restoreAllMocks()
+        })
+
+        it('returns the bearer token from the refreshed request headers', async () => {
+            mockRequestHeaders({ Authorization: 'Bearer new-access-token' })
+
+            expect(await target.refreshToken('refresh-token')).toEqual({
+                accessToken: 'new-access-token',
+                expiresAt: undefined,
+                refreshToken: undefined,
+            })
+        })
+
+        it('returns undefined without an Authorization header', async () => {
+            mockRequestHeaders({})
+
+            expect(await target.refreshToken('refresh-token')).toBeUndefined()
+        })
+
+        it('returns undefined for a non-Bearer Authorization header', async () => {
+            mockRequestHeaders({ Authorization: 'Basic abc123' })
+
+            expect(await target.refreshToken('refresh-token')).toBeUndefined()
         })
     })
 })

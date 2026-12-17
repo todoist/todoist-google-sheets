@@ -1,6 +1,9 @@
 {
+    // @doist/tsconfig 2.x sets verbatimModuleSyntax, which doesn't allow the CommonJS output NestJS
+    // needs; the consistent-type-imports lint rule still enforces `import type`.
     "extends": "@doist/tsconfig",
     "compilerOptions": {
+        "verbatimModuleSyntax": false,
         "outDir": "./dist",
         "baseUrl": "./src",
         "target": "es2017",
@@ -11,7 +14,6 @@
         "allowSyntheticDefaultImports": true,
         "moduleResolution": "node",
         "resolveJsonModule": true,
-        "isolatedModules": true,
         "jsx": "react",
         "noImplicitOverride": true,
         "module": "commonjs",
