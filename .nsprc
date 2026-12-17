@@ -329,11 +329,6 @@
         "notes": "lodash prototype pollution in _.unset/_.omit/_.pull - via @nestjs/config; fixed by the @nestjs/config major upgrade",
         "expiry": "2027/02/28"
     },
-    "1244013": {
-        "active": true,
-        "notes": "glob AbortSignal cancellation bypass - from typeorm dependency; fixed by the TypeORM 1.x upgrade",
-        "expiry": "2027/02/28"
-    },
     "1244623": {
         "active": true,
         "notes": "minimatch DoS via globparts amplification - from typeorm dependency; fixed by the TypeORM 1.x upgrade",
@@ -347,6 +342,21 @@
     "1243453": {
         "active": true,
         "notes": "hbs sensitive information exposure - via @doist/ui-extensions-server > hbs; no fixed hbs version yet (affects <=4.4.0, the latest)",
+        "expiry": "2027/02/28"
+    },
+    "1250742": {
+        "active": true,
+        "notes": "glob AbortSignal cancellation bypass - from typeorm dependency; fixed by the TypeORM 1.x upgrade",
+        "expiry": "2027/02/28"
+    },
+    "1251594": {
+        "active": true,
+        "notes": "glob absolute ignore pattern bypass - from typeorm dependency; fixed by the TypeORM 1.x upgrade",
+        "expiry": "2027/02/28"
+    },
+    "1251034": {
+        "active": true,
+        "notes": "minimatch.escape() output matches more than intended - from typeorm > glob dependency; fixed by the TypeORM 1.x upgrade",
         "expiry": "2027/02/28"
     }
 }
