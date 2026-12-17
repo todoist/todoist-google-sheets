@@ -51,6 +51,93 @@ describe('TodoistService', () => {
             expect(result.length).toBeGreaterThanOrEqual(2)
         })
 
+        it('should map completed Sync API items to tasks', async () => {
+            MockDate.set('2026-10-20T12:00:00Z')
+            const syncTask: SyncTask = {
+                id: 'task1',
+                user_id: 'user1',
+                project_id: '123',
+                section_id: 'section1',
+                parent_id: 'parent1',
+                child_order: 3,
+                content: 'Task 1',
+                description: 'A description',
+                checked: true,
+                collapsed: false,
+                is_deleted: false,
+                labels: ['label1'],
+                priority: 4,
+                added_at: '2026-10-01T09:30:00.123456Z',
+                added_by_uid: 'user1',
+                assigned_by_uid: 'user1',
+                responsible_uid: 'user2',
+                completed_at: '2026-10-19T08:00:00.654321Z',
+                due: {
+                    date: '2026-10-19T10:00:00',
+                    is_recurring: false,
+                    lang: 'en',
+                    string: 'Oct 19 10:00',
+                    timezone: 'Europe/Rome',
+                },
+                deadline: null,
+                duration: null,
+            }
+            const floatingDueTask: SyncTask = {
+                ...syncTask,
+                id: 'task2',
+                parent_id: null,
+                responsible_uid: null,
+                due: {
+                    date: '2026-10-18',
+                    is_recurring: true,
+                    lang: 'en',
+                    string: 'every day',
+                    timezone: null,
+                },
+            }
+            setupGetCompletedItemsByDate([syncTask, floatingDueTask])
+            const target = await getTarget()
+
+            const result = await target.getCompletedTasks({ projectId: '123', token: 'kwijibo' })
+
+            expect(result).toEqual([
+                {
+                    id: 'task1',
+                    content: 'Task 1',
+                    description: 'A description',
+                    sectionId: 'section1',
+                    parentId: 'parent1',
+                    checked: true,
+                    priority: 4,
+                    labels: ['label1'],
+                    due: {
+                        isRecurring: false,
+                        string: 'Oct 19 10:00',
+                        date: '2026-10-19T10:00:00',
+                        datetime: '2026-10-19T10:00:00',
+                        timezone: 'Europe/Rome',
+                    },
+                    responsibleUid: 'user2',
+                    addedAt: new Date('2026-10-01T09:30:00.123Z'),
+                    completedAt: new Date('2026-10-19T08:00:00.654Z'),
+                },
+                {
+                    id: 'task2',
+                    content: 'Task 1',
+                    description: 'A description',
+                    sectionId: 'section1',
+                    parentId: null,
+                    checked: true,
+                    priority: 4,
+                    labels: ['label1'],
+                    due: { isRecurring: true, string: 'every day', date: '2026-10-18' },
+                    responsibleUid: null,
+                    addedAt: new Date('2026-10-01T09:30:00.123Z'),
+                    completedAt: new Date('2026-10-19T08:00:00.654Z'),
+                },
+            ])
+        })
+
         it('should send since and until params within 90-day windows', async () => {
             const capturedParams: URLSearchParams[] = []
 

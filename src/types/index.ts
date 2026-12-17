@@ -32,4 +32,22 @@ export type ExportOptionsToUse = Record<ExportOptions, boolean> & {
     includeCompleted: boolean
 }
 
-export type Task = Omit<RestTask, 'url'>
+/**
+ * The task fields the export reads. Both the SDK's tasks and the completed tasks mapped from the
+ * Sync API response satisfy it.
+ */
+export type Task = Pick<
+    RestTask,
+    | 'id'
+    | 'content'
+    | 'description'
+    | 'sectionId'
+    | 'parentId'
+    | 'checked'
+    | 'priority'
+    | 'labels'
+    | 'due'
+    | 'responsibleUid'
+    | 'addedAt'
+    | 'completedAt'
+>
